@@ -15,7 +15,7 @@ env:
   TOOLING_PR: "793"
   # must match packageManager in the PR head's package.json, or
   # pnpm/action-setup refuses the conflicting versions
-  PNPM_VERSION: "11.10.0"
+  PNPM_VERSION: "12.3.4"
 
 jobs:
   prepare:
