@@ -230,8 +230,11 @@ jobs:
         # contract failure on either architecture blocks the multi-arch tag.
         # The uid:gid tests require a cli-ref of v11.1.0 or later (the
         # writable-HOME browser fix, #846).
-        run: pnpm test:docker
+        # The WebGL test requires a cli-ref later than v11.6.1 (the Linux
+        # SwiftShader fix, #994).
+        run: pnpm test:docker ${TEST_NAME_PATTERN:+-t "$TEST_NAME_PATTERN"}
         env:
+          TEST_NAME_PATTERN: ${{ needs.prepare.outputs.cli_ref == 'v11.6.1' && '^(?!.*drawn via WebGL)' || '' }}
           VIVLIOSTYLE_CLI_IMAGE: ${{ steps.image.outputs.ref }}
           VIVLIOSTYLE_CLI_IMAGE_SLIM: "1"
           VIVLIOSTYLE_CLI_ARTIFACT_DIR: ${{ github.workspace }}/screenshots
